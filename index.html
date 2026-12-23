@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>studytype</title>
+    <link rel="stylesheet"href="style.css">
+</head>
+<body>
+<header>
+    <h1>StudyType</h1>
+    <nav>
+    <a href="#">Home</a>
+    <a href="#">Practice</a>
+    <a href="#">About</a>
+</nav>
+</header>    
+<main>
+    <h2>Improve Your Typing Skills</h2>
+    <p>Practice English typing with your favorite songs.</p>
+    <div class="search-box">
+    <input type="text" id="songInput"
+placeholder="Search your favorite song..."
+onkeydown="if(event.key === 'Enter') searchSong()"
+oninput="document.getElementById('searchResult').innerHTML = ''">
+
+    <button onclick="searchSong()">Search</button>
+    <div id="searchResult"></div>
+    <div id="selectedSong"></div>
+    <div id="songText">
+    <h3>Song Text</h3>
+    <p>Song lyrics will appear here...</p>
+</div>
+<div id="lyricsInputArea">
+    <h3>Add Practice Text</h3>
+    <textarea id="lyricsInput"
+    placeholder="Enter your practice text here..."></textarea>
+    <button onclick="addLyrics()">Add Text</button>
+</div>
+    <div id="typingArea">
+    <h3>Typing Practice</h3>
+    <div id="typingDisplay"></div>
+    <p id="timer">Time: 0s</p>
+<p id="wpm">Speed: 0 WPM</p>
+<p id="accuracy">Accuracy: 0%</p>
+
+    <textarea id="typingInput"
+    oninput="checkTyping()"
+    placeholder="Start typing here..."></textarea>
+</div>
+<div id="resultScreen">
+    <h2>Typing Result</h2>
+
+    <p id="finalWpm">WPM: 0</p>
+    <p id="finalTime">Time: 0s</p>
+    <p id="finalAccuracy">Accuracy: 0%</p>
+    <p id="performance">Performance: -</p>
+    <button onclick="tryAgain()">Try Again</button>
+</div>
+</div>
+</main>
+<script>
+let songs = [];    
+async function searchSong() {
+    let song = document.getElementById("songInput").value.trim();
+    let result = document.getElementById("searchResult");
+
+    if (song === "") {
+        result.innerHTML = "Please enter a song name!";
+        return;
+    }
+
+    result.innerHTML = "Searching...";
+
+    try {
+        let url = "https://itunes.apple.com/search?term="
+            + encodeURIComponent(song)
+            + "&entity=song&limit=5";
+
+        let response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        let data = await response.json();
+
+        if (data.results.length === 0) {
+            result.innerHTML = "No songs found!";
+            return;
+        }
+
+        songs = data.results;
+
+result.innerHTML = songs.map(function(item, index) {
+    return "<button onclick='selectSong(" + index + ")'>"
+        + item.trackName + " - " + item.artistName
+        + "</button>";
+}).join("");
+    } catch (error) {
+        result.innerHTML = "Error: " + error.message;
+    }
+}
+function selectSong(index) {
+    let song = songs[index];
+
+    let selected = document.getElementById("selectedSong");
+    let songText = document.getElementById("songText");
+
+songText.innerHTML =
+    "<h3>Song Text</h3>" +
+    "<p>Practice typing with your favorite song!</p>";
+
+    selected.innerHTML =
+        "<h3>Selected Song</h3>" +
+        "<p>" + song.trackName + "</p>" +
+        "<p>Artist: " + song.artistName + "</p>";
+}
+function addLyrics() {
+    let lyrics = document.getElementById("lyricsInput").value;
+
+    if (lyrics.trim() === "") {
+        alert("Please enter some text!");
+        return;
+    }
+
+    document.getElementById("songText").innerHTML =
+    "<h3>Song Text</h3><p></p>";
+
+document.querySelector("#songText p").textContent = lyrics;
+document.getElementById("typingInput").value = "";
+document.getElementById("typingInput").focus();
+}
+let startTime = null;
+let timerInterval = null;
+function checkTyping() {
+    let originalText = document.querySelector("#songText p").textContent;
+    let typedText = document.getElementById("typingInput").value;
+    let correctChars = 0;
+    let display = document.getElementById("typingDisplay");
+
+    display.innerHTML = "";
+
+    if (typedText.length > 0 && startTime === null) {
+        startTime = Date.now();
+
+        timerInterval = setInterval(function() {
+            let elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+            document.getElementById("timer").textContent =
+                "Time: " + elapsed + "s";
+
+            let currentText = document.getElementById("typingInput").value;
+            let minutes = (Date.now() - startTime) / 60000;
+            let speed = Math.round((currentText.length / 5) / minutes);
+
+            document.getElementById("wpm").textContent =
+                "Speed: " + speed + " WPM";
+        }, 1000);
+    }
+
+    for (let i = 0; i < Math.max(originalText.length, typedText.length); i++) {
+        let span = document.createElement("span");
+
+        if (i >= typedText.length) {
+            span.style.color = "gray";
+            span.textContent = originalText[i];
+        } else if (typedText[i] === originalText[i]) {
+            span.style.color = "lightgreen";
+            correctChars++;
+            span.textContent = typedText[i];
+        } else {
+            span.style.color = "red";
+            span.textContent = typedText[i];
+        }
+
+        display.appendChild(span);
+        let accuracy = 0;
+
+if (typedText.length > 0) {
+    accuracy = Math.round((correctChars / typedText.length) * 100);
+}
+
+document.getElementById("accuracy").textContent =
+    "Accuracy: " + accuracy + "%";
+
+    }
+    if (typedText === originalText) {
+        document.getElementById("resultScreen").style.display = "block";
+    clearInterval(timerInterval);
+
+    let elapsedTime = Date.now() - startTime;
+    let finalTime = Math.floor(elapsedTime / 1000);
+
+    let finalWpm = 0;
+    if (elapsedTime > 0) {
+        finalWpm = Math.round((typedText.length / 5) / (elapsedTime / 60000));
+    }
+
+    let finalAccuracy = Math.round((correctChars / typedText.length) * 100);
+    let performance = "Keep Practicing!";
+
+if (finalAccuracy >= 95) {
+    performance = "Excellent!";
+} else if (finalAccuracy >= 85) {
+    performance = "Very Good!";
+} else if (finalAccuracy >= 70) {
+    performance = "Good!";
+}
+
+    document.getElementById("finalWpm").textContent =
+        "WPM: " + finalWpm;
+
+    document.getElementById("finalTime").textContent =
+        "Time: " + finalTime + "s";
+
+    document.getElementById("finalAccuracy").textContent =
+        "Accuracy: " + finalAccuracy + "%";
+        document.getElementById("performance").textContent =
+    "Performance: " + performance;
+        startTime = null;
+timerInterval = null;
+}
+}
+function tryAgain() {
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("typingInput").value = "";
+
+    document.getElementById("timer").textContent = "Time: 0s";
+    document.getElementById("wpm").textContent = "Speed: 0 WPM";
+    document.getElementById("accuracy").textContent = "Accuracy: 0%";
+    document.getElementById("performance").textContent =
+    "Performance: -";
+
+    document.getElementById("typingDisplay").innerHTML = "";
+
+    document.getElementById("finalWpm").textContent = "WPM: 0";
+    document.getElementById("finalTime").textContent = "Time: 0s";
+    document.getElementById("finalAccuracy").textContent = "Accuracy: 0%";
+
+    document.getElementById("typingInput").focus();
+}
+</script>
+</body>
+</html>

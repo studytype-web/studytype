@@ -1,0 +1,227 @@
+body {
+    background-color: #111111;
+    color: white;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+header {
+    background-color: #1c1c1c;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid hotpink;
+    width: 100%;
+}
+
+header h1 {
+    color: hotpink;
+    margin: 0;
+    font-size: 30px;
+}
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: hotpink;
+}
+nav a {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: hotpink;
+    color: white;
+}
+main {
+    text-align: center;
+    margin-top: 60px;
+}
+
+main h2 {
+    color: white;
+    font-size: 28px;
+}
+
+main p {
+    color: #aaaaaa;
+    font-size: 16px;
+}
+.search-box {
+    margin-top: 30px;
+}
+
+.search-box input {
+    width: 300px;
+    padding: 12px;
+    border: 2px solid hotpink;
+    border-radius: 6px;
+    background-color: #1c1c1c;
+    color: white;
+    font-size: 15px;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background-color: hotpink;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.search-box button:hover {
+    background-color: deeppink;
+    transition: 0.3s;
+}
+.search-box input:focus {
+    outline: none;
+    border-color: deeppink;
+}
+#searchResult {
+    margin: 25px auto;
+    padding: 15px;
+    color: hotpink;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #1c1c1c;
+    border: 1px solid hotpink;
+    border-radius: 8px;
+    width: 350px;
+}
+#typingArea {
+    margin: 30px auto;
+    padding: 20px;
+    max-width: 600px;
+    background-color: #1c1c1c;
+    border: 2px solid hotpink;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#typingInput {
+    width: 90%;
+    height: 150px;
+    padding: 12px;
+    background-color: #111;
+    color: white;
+    border: 2px solid hotpink;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+#songText {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #1c1c1c;
+    color: white;
+    border: 2px solid hotpink;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#songText p {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+#lyricsInputArea {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #1c1c1c;
+    border: 2px solid hotpink;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#lyricsInput {
+    width: 90%;
+    height: 120px;
+    padding: 12px;
+    background-color: #111;
+    color: white;
+    border: 2px solid hotpink;
+    border-radius: 8px;
+    font-size: 16px;
+}
+#typingDisplay {
+    width: 90%;
+    min-height: 100px;
+    margin: 15px auto;
+    padding: 12px;
+    background-color: #111;
+    color: white;
+    border: 2px solid hotpink;
+    border-radius: 8px;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-wrap;
+}
+#resultScreen {
+    display: none;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #1c1c1c;
+    color: white;
+    border: 2px solid hotpink;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#resultScreen h2 {
+    color: hotpink;
+}
+
+#resultScreen p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+@media screen and (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        font-size: 14px;
+        margin: 5px;
+    }
+
+    input,
+    textarea,
+    button {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #songText,
+    #lyricsInputArea,
+    #typingArea,
+    #resultScreen {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    textarea {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 16px;
+    }
+}
